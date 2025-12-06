@@ -1,0 +1,173 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            background-image: radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 20%), radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 20%), linear-gradient(to bottom, #000000, #0a0a0a);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #D4AF37;
+        }
+
+        .container-main {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #D4AF37;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .golden-title {
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+            font-family: 'Cinzel', 'Times New Roman', serif;
+            text-align: center;
+            background: linear-gradient(to right, #D4AF37, #F4D03F, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            margin: 30px 0;
+            padding: 15px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+            .golden-title:before, .golden-title:after {
+                content: "";
+                position: absolute;
+                height: 2px;
+                background: linear-gradient(to right, transparent, #D4AF37, transparent);
+                left: 0;
+                right: 0;
+            }
+
+            .golden-title:before {
+                top: 0;
+            }
+
+            .golden-title:after {
+                bottom: 0;
+            }
+
+        .carousel-img {
+            max-height: 600px;
+            object-fit: cover;
+            border: 2px solid #D4AF37;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 5%;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 1px solid #D4AF37;
+            border-radius: 50%;
+            padding: 20px;
+            background-size: 50%;
+        }
+
+        .carousel-control-prev-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23D4AF37' viewBox='0 0 8 8'%3e%3cpath d='M5.25 0l-4 4 4 4 1.5-1.5-2.5-2.5 2.5-2.5-1.5-1.5z'/%3e%3c/svg%3e");
+        }
+
+        .carousel-control-next-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23D4AF37' viewBox='0 0 8 8'%3e%3cpath d='M2.75 0l-1.5 1.5 2.5 2.5-2.5 2.5 1.5 1.5 4-4-4-4z'/%3e%3c/svg%3e");
+        }
+
+        .carousel-indicators [data-bs-target] {
+            background-color: #D4AF37;
+            opacity: 0.5;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 0 5px;
+            border: 1px solid #000;
+        }
+
+        .carousel-indicators .active {
+            opacity: 1;
+            transform: scale(1.2);
+            box-shadow: 0 0 5px #D4AF37;
+        }
+
+        .carousel-caption {
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 1px solid #D4AF37;
+            border-radius: 5px;
+            padding: 10px;
+            right: 10%;
+            left: 10%;
+            bottom: 20px;
+        }
+
+            .carousel-caption h5 {
+                color: #D4AF37;
+                text-shadow: 1px 1px 2px #000;
+            }
+    </style>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container container-main">
+        <h1 class="golden-title">BIENVENUE SUR NOTRE PLATEFORME</h1>
+
+        <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+            <ol class="carousel-indicators">
+                <li data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></li>
+                <li data-bs-target="#mainCarousel" data-bs-slide-to="1"></li>
+                <li data-bs-target="#mainCarousel" data-bs-slide-to="2"></li>
+            </ol>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img class="d-block w-100 carousel-img" src="~/Content/images/peau.jpg" alt="Première image">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Excellence et Qualité</h5>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img class="d-block w-100 carousel-img" src="~/Content/images/4.jpg" alt="Deuxième image">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Innovation et Créativité</h5>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img class="d-block w-100 carousel-img" src="~/Content/images/3.jpg" alt="Troisième image">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Professionnalisme et Engagement</h5>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Précédent</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Suivant</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

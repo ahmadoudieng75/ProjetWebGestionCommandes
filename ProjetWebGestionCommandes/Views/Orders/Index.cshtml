@@ -1,0 +1,186 @@
+﻿@model IEnumerable<ProjetWebGestionCommandes.Models.Order>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<style>
+    body {
+        background-color: #000;
+        color: #D4AF37;
+        background-image: radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 20%), radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 20%), linear-gradient(to bottom, #000000, #0a0a0a);
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+
+    .container {
+        background-color: rgba(0, 0, 0, 0.7);
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #D4AF37;
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .btn-success, .btn-warning, .btn-info, .btn-danger {
+        background-color: #D4AF37;
+        color: #000;
+        border: 1px solid #D4AF37;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(212, 175, 55, 0.3);
+    }
+
+        .btn-success:hover, .btn-warning:hover,
+        .btn-info:hover, .btn-danger:hover {
+            background-color: #000;
+            color: #D4AF37;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(212, 175, 55, 0.4);
+        }
+
+    .table {
+        border: 2px solid #D4AF37;
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+
+        .table thead {
+            background-color: #000;
+            color: #D4AF37;
+            border-bottom: 2px solid #D4AF37;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .table tbody tr {
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            transition: background-color 0.3s ease;
+        }
+
+            .table tbody tr:nth-child(even) {
+                background-color: rgba(212, 175, 55, 0.05);
+            }
+
+            .table tbody tr:hover {
+                background-color: rgba(212, 175, 55, 0.15);
+            }
+
+    input[type="submit"], input[type="search"] {
+        background-color: rgba(0, 0, 0, 0.8);
+        color: #D4AF37;
+        border: 1px solid #D4AF37;
+        padding: 8px 15px;
+        margin: 5px 0;
+        transition: all 0.3s ease;
+    }
+
+        input[type="submit"]:hover {
+            background-color: #D4AF37;
+            color: #000;
+        }
+
+        input[type="search"]:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+        }
+
+    hr {
+        border-color: #D4AF37;
+        border-width: 1px;
+        opacity: 0.5;
+    }
+
+    a {
+        color: #D4AF37;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+        a:hover {
+            color: #F4D03F;
+            text-decoration: underline;
+        }
+
+    .title-box {
+        text-align: center;
+        padding: 15px;
+        margin-bottom: 30px;
+        background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+        border-top: 1px solid #D4AF37;
+        border-bottom: 1px solid #D4AF37;
+    }
+
+        .title-box h1 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+</style>
+
+<div class="container">
+    <div class="title-box">
+        <h1>GESTION DES COMMANDES</h1>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Index">
+                <div class="input-group">
+                    <input name="recher" type="search" class="form-control" placeholder="Rechercher une commande..." />
+                    <div class="input-group-append">
+                        <input type="submit" value="🔍 Rechercher" class="btn" style="background-color: #D4AF37; color: #000;" />
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="col-md-6 text-right">
+            <a class="btn btn-success" asp-action="Create">➕ NOUVELLE COMMANDE</a>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive mt-4">
+            <table class="table table-hover">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Client</th>
+                        <th>Date Commande</th>
+                        <th>Date Requise</th>
+                        <th>Date Expédition</th>
+                        <th>Frais</th>
+                        <th>Destinataire</th>
+                        <th>Adresse</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.CustomerId)</td>
+                            <td>@Html.DisplayFor(modelItem => item.OrderDate)</td>
+                            <td>@Html.DisplayFor(modelItem => item.RequiredDate)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ShippedDate)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Freight) €</td>
+                            <td>@Html.DisplayFor(modelItem => item.ShipName)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ShipAddress)</td>
+                            <td class="text-center">
+                                <div class="btn-group" role="group">
+                                    <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@item.OrderId">✏️</a>
+                                    <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@item.OrderId">👁️</a>
+                                    <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.OrderId">🗑️</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-dark text-center mt-4" style="border: 1px solid #D4AF37;">
+            <h5>Aucune commande trouvée</h5>
+        </div>
+    }
+</div>

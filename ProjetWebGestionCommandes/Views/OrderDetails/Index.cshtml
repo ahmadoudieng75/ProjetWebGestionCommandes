@@ -1,0 +1,195 @@
+﻿@model IEnumerable<ProjetWebGestionCommandes.Models.OrderDetail>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<style>
+    body {
+        background-color: #000;
+        background-image: radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 20%), radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 20%), linear-gradient(to bottom, #000000, #0a0a0a);
+        background-attachment: fixed;
+        min-height: 100vh;
+        color: #D4AF37;
+    }
+
+    .container-index {
+        background-color: rgba(0, 0, 0, 0.8);
+        padding: 30px;
+        border-radius: 10px;
+        border: 1px solid #D4AF37;
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        margin: 30px auto;
+    }
+
+    h1 {
+        color: #D4AF37;
+        text-align: center;
+        text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #D4AF37;
+        padding-bottom: 10px;
+    }
+
+    .btn-create {
+        background-color: #D4AF37;
+        color: #000;
+        border: 1px solid #D4AF37;
+        font-weight: bold;
+        padding: 8px 15px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        border-radius: 4px;
+        display: inline-block;
+    }
+
+        .btn-create:hover {
+            background-color: #000;
+            color: #D4AF37;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(212, 175, 55, 0.4);
+        }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        border: 1px solid #D4AF37;
+    }
+
+        .table thead {
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        .table th {
+            color: #D4AF37;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #D4AF37;
+        }
+
+        .table td {
+            padding: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .table tr:nth-child(even) {
+            background-color: rgba(212, 175, 55, 0.05);
+        }
+
+        .table tr:hover {
+            background-color: rgba(212, 175, 55, 0.15);
+        }
+
+    .action-links {
+        display: flex;
+        gap: 10px;
+    }
+
+    .action-link {
+        color: #D4AF37;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        padding: 4px 8px;
+        border-radius: 3px;
+    }
+
+        .action-link:hover {
+            text-decoration: none;
+        }
+
+    .link-edit {
+        border: 1px solid #D4AF37;
+    }
+
+        .link-edit:hover {
+            background-color: #D4AF37;
+            color: #000;
+        }
+
+    .link-details {
+        border: 1px solid #5bc0de;
+        color: #5bc0de;
+    }
+
+        .link-details:hover {
+            background-color: #5bc0de;
+            color: #000;
+        }
+
+    .link-delete {
+        border: 1px solid #d9534f;
+        color: #d9534f;
+    }
+
+        .link-delete:hover {
+            background-color: #d9534f;
+            color: #fff;
+        }
+
+    .price-cell {
+        font-weight: bold;
+        color: #F4D03F;
+    }
+
+    .quantity-cell {
+        text-align: center;
+    }
+
+    .discount-cell {
+        color: #ff6b6b;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container-index">
+    <h1>DÉTAILS DES COMMANDES</h1>
+
+    <p>
+        <a asp-action="Create" class="btn-create">
+            <i class="fas fa-plus"></i> Nouveau Détail
+        </a>
+    </p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Prix Unitaire</th>
+                <th>Quantité</th>
+                <th>Remise</th>
+                <th>N° Commande</th>
+                <th>N° Produit</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="price-cell">@Html.DisplayFor(modelItem => item.UnitPrice) €</td>
+                    <td class="quantity-cell">@Html.DisplayFor(modelItem => item.Quantity)</td>
+                    <td class="discount-cell">@Html.DisplayFor(modelItem => item.Discount) %</td>
+                    <td>@Html.DisplayFor(modelItem => item.Order.OrderId)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Product.ProductId)</td>
+                    <td class="action-links">
+                        <a asp-action="Edit" asp-route-id="@item.OrderId" class="action-link link-edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a asp-action="Details" asp-route-id="@item.OrderId" class="action-link link-details">
+                            <i class="fas fa-info-circle"></i>
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.OrderId" class="action-link link-delete">
+                            <i class="fas fa-trash-alt"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+}

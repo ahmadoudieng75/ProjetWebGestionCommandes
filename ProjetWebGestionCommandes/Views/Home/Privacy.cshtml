@@ -1,0 +1,117 @@
+﻿@{
+    ViewData["Title"] = "Politique de confidentialité";
+}
+
+<style>
+    body {
+        background-color: #000;
+        background-image: radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 20%), radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 20%), linear-gradient(to bottom, #000000, #0a0a0a);
+        background-attachment: fixed;
+        min-height: 100vh;
+        color: #D4AF37;
+    }
+
+    .privacy-container {
+        background-color: rgba(0, 0, 0, 0.8);
+        padding: 40px;
+        border-radius: 10px;
+        border: 1px solid #D4AF37;
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        margin: 40px auto;
+        max-width: 800px;
+    }
+
+    h1 {
+        color: #D4AF37;
+        text-align: center;
+        text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #D4AF37;
+        padding-bottom: 15px;
+        letter-spacing: 1px;
+    }
+
+    p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .policy-content {
+        padding: 20px;
+        background-color: rgba(212, 175, 55, 0.05);
+        border-left: 3px solid #D4AF37;
+        border-radius: 5px;
+    }
+
+    .policy-section {
+        margin-bottom: 30px;
+    }
+
+        .policy-section h2 {
+            color: #F4D03F;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 8px;
+        }
+
+        .policy-section ul {
+            padding-left: 20px;
+        }
+
+        .policy-section li {
+            margin-bottom: 10px;
+        }
+
+    .last-updated {
+        text-align: right;
+        font-style: italic;
+        color: rgba(212, 175, 55, 0.7);
+        margin-top: 30px;
+    }
+</style>
+
+<div class="privacy-container">
+    <h1>@ViewData["Title"]</h1>
+
+    <div class="policy-content">
+        <div class="policy-section">
+            <h2>Collecte des informations</h2>
+            <p>Nous recueillons des informations lorsque vous :</p>
+            <ul>
+                <li>Créez un compte sur notre site</li>
+                <li>Passez une commande</li>
+                <li>Vous abonnez à notre newsletter</li>
+                <li>Répondez à une enquête</li>
+            </ul>
+        </div>
+
+        <div class="policy-section">
+            <h2>Utilisation des informations</h2>
+            <p>Les informations que nous recueillons peuvent être utilisées pour :</p>
+            <ul>
+                <li>Personnaliser votre expérience utilisateur</li>
+                <li>Améliorer notre site web</li>
+                <li>Améliorer le service client</li>
+                <li>Vous contacter par email</li>
+                <li>Administrer un concours ou une promotion</li>
+            </ul>
+        </div>
+
+        <div class="policy-section">
+            <h2>Protection des informations</h2>
+            <p>Nous mettons en œuvre une variété de mesures de sécurité pour préserver la sécurité de vos informations personnelles. Nous utilisons un cryptage de pointe pour protéger les informations sensibles transmises en ligne.</p>
+        </div>
+
+        <div class="policy-section">
+            <h2>Utilisation des cookies</h2>
+            <p>Notre site utilise des cookies pour améliorer l'accès à notre site et identifier les visiteurs réguliers. L'utilisation de cookies peut être désactivée dans les paramètres de votre navigateur.</p>
+        </div>
+
+        <div class="last-updated">
+            Dernière mise à jour : @DateTime.Now.ToString("dd/MM/yyyy")
+        </div>
+    </div>
+</div>
